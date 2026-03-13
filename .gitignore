@@ -1,0 +1,6 @@
+# System files — your computer creates these automatically
+.DS_Store
+
+# Editor settings — personal preferences
+.vscode/
+.idea/
