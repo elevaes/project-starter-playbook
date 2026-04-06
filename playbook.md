@@ -41,7 +41,7 @@ You don't need to be a developer, but you should be comfortable with these basic
 2. Tell Claude Code:
    > "Read the playbook at ~/projects/project-starter-playbook/playbook.md and help me set up docs for this project. Go through each file one at a time and ask me the fill-in questions."
 3. Claude Code will create a `docs/` folder and work through each file with you — asking questions, then writing the doc based on your answers
-4. Once all 6 docs are filled in, start building with: "Read tasks.md and do the next task"
+4. Once all docs are filled in, start building with: "Read tasks.md and do the next task"
 
 > **Why this way?** The templates below have `[brackets]` showing what to fill in — but you don't fill them in alone. Claude Code uses them as a guide for what questions to ask you. The conversation is where the good details come out.
 
@@ -410,6 +410,42 @@ These are terminal commands for managing your database — you'll run them when 
 
 ---
 
+## File 7: `docs/research/` folder
+
+This is where you save what you learned along the way. When you research a topic — benchmarks, best practices, tool comparisons, user feedback — write it down before you forget. Future you (or a future Claude Code session) will thank you.
+
+Create one file per topic inside `docs/research/`.
+
+```markdown
+# [Topic] Research
+
+**Date:** YYYY-MM-DD
+**Status:** Applied to V1 / Deferred to V2 / Exploratory
+
+## What we looked into
+- [Finding 1 — with source if available]
+- [Finding 2]
+- [Finding 3]
+
+## What we decided
+[What decision was made and why. Include thresholds, trade-offs, and reasoning.]
+
+## What's deferred
+[What we chose NOT to do yet, and what needs to be true before we revisit it.]
+
+## Open questions
+- [What still needs answering]
+
+## Sources
+- [Link, article, API docs, or "training data — verify before publishing"]
+```
+
+> **When to write a research note:** At the moment you decide something or defer something. The reasoning is freshest right then. A 10-minute note today saves hours of re-research later.
+
+> **What NOT to put here:** Code implementation details (that's in the code), task tracking (that's in tasks.md), or architecture decisions that affect the whole project (that goes in implementation-plan.md).
+
+---
+
 ## Workflow rules
 
 Add these to your project's `CLAUDE.md` file so Claude Code follows them automatically:
@@ -417,9 +453,13 @@ Add these to your project's `CLAUDE.md` file so Claude Code follows them automat
 ```markdown
 ## Workflow Rules
 - Always use pull requests — never push directly to `main`
+- Create the feature branch before writing any code
+- Push the branch to remote immediately after creating it (`git push -u origin branch-name`)
+- Push after every few commits — don't wait until the end
 - Commit at natural checkpoints (after a feature, a fix, or a logical unit)
 - PR descriptions explain what was done and why
 - Use feature branches named like: `feature/add-login`, `fix/feed-validation`, `docs/update-readme`
+- When deferring a feature or finishing research, write a note in `docs/research/` before moving on
 ```
 
 ---
@@ -431,14 +471,82 @@ When starting a new project:
 - [ ] Create the project folder and run `git init`
 - [ ] Set up the framework (`npx create-next-app` or similar)
 - [ ] Create a `CLAUDE.md` with workflow rules
-- [ ] Create `docs/` folder with these 6 files
+- [ ] Create `docs/` folder with the 7 files below
 - [ ] Fill in `master-plan.md` first (everything else flows from this)
 - [ ] Fill in `design-guidelines.md` (colors, fonts, vibe)
 - [ ] Fill in `tech-stack.md` (what tools, how to run)
 - [ ] Write your first 2-3 tasks in `tasks.md` under "Now"
+- [ ] Create the `docs/research/` folder (empty for now — you'll fill it as you go)
 - [ ] Add the `.gitignore` (copy from the section below)
 - [ ] Create a GitHub repo and push
 - [ ] Start building: "Read tasks.md and do the next task"
+
+---
+
+## Using the Superpowers Plugin (optional)
+
+> Skip this section if you're not using the [superpowers plugin](https://github.com/claude-plugins-official/superpowers) for Claude Code.
+
+The superpowers plugin adds structured workflows for brainstorming, planning, and implementing features. When you use it, two extra folders appear in your `docs/` directory:
+
+```
+docs/
+  superpowers/
+    specs/    ← Design specs created during brainstorming
+    plans/    ← Step-by-step implementation plans
+```
+
+### How it fits with the playbook
+
+Your docs structure becomes:
+
+```
+docs/
+  master-plan.md              ← What and why (playbook)
+  design-guidelines.md        ← How it looks (playbook)
+  user-journeys.md            ← How people use it (playbook)
+  implementation-plan.md      ← Architecture and decisions (playbook)
+  tasks.md                    ← Daily driver (playbook)
+  tech-stack.md               ← Setup guide (playbook)
+  research/                   ← What you learned (playbook)
+  superpowers/                ← Created by the plugin
+    specs/                    ← Design specs (brainstorming output)
+    plans/                    ← Implementation plans (planning output)
+```
+
+**Playbook docs** are stable project context — they change slowly.
+**Superpowers specs/plans** are per-feature work artifacts — you create one each time you build something.
+**Research notes** bridge both — they capture the thinking behind decisions.
+
+### Agent-driven research workflow
+
+When exploring a new feature or signal category, deploy multiple research agents in parallel to cover different angles:
+
+1. **Standards/benchmarks agent** — "What does good look like? What do indexes and scorecards measure?"
+2. **User/job-seeker perspective agent** — "What do real people care about? What are the red flags?"
+3. **Data sources agent** — "Where can we get this data? Is it scrapable? What are the limitations?"
+
+After agents return, synthesize the findings, make a decision, and save the research:
+- **If you build it now** → implement it, the spec/plan go in `superpowers/`
+- **If you defer it** → write a research note in `docs/research/` with what you learned, what you decided, and what needs to be true to revisit it
+
+### The habit that prevents lost context
+
+At the moment you defer a feature, write the research note. Not later — right then. The reasoning, trade-offs, and data sources are freshest at the point of decision. A 10-minute note saves hours of re-research when you come back to it.
+
+### Updated workflow rules for superpowers users
+
+Add these to your `CLAUDE.md` alongside the base workflow rules:
+
+```markdown
+## Superpowers Workflow
+- Use /brainstorm before building any new feature
+- Design specs go in docs/superpowers/specs/
+- Implementation plans go in docs/superpowers/plans/
+- When deferring a feature, write a research note in docs/research/ immediately
+- Deploy 2-3 research agents per topic for thorough coverage
+- Save research findings even when the feature is deferred — context is expensive to recreate
+```
 
 ---
 
