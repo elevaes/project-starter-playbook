@@ -485,7 +485,7 @@ When starting a new project:
 
 ## Using the Superpowers Plugin (optional)
 
-> Skip this section if you're not using the [superpowers plugin](https://github.com/claude-plugins-official/superpowers) for Claude Code.
+> Skip this section if you're not using the [superpowers plugin](https://github.com/obra/superpowers) for Claude Code.
 
 The superpowers plugin adds structured workflows for brainstorming, planning, and implementing features. When you use it, two extra folders appear in your `docs/` directory:
 
